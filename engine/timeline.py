@@ -165,4 +165,3 @@ def render(spec,out,voice=None,style='',fresh=False,engine=None):
     save(report,dict(track=master,seconds=n/RATE,conflicts=issues,lines=rows))
     return dict(status='needs_timing' if issues else 'ready',track=str(out/master),
                 seconds=n/RATE,lines=len(rows),cached=hits,conflicts=issues,report=str(report))
-
