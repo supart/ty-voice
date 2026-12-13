@@ -1,0 +1,42 @@
+# TY Voice · Give GPT a voice
+
+[简体中文](README.md) · **English** · [Listen to the presets](https://supart.github.io/ty-voice/#listen) · [MIT](LICENSE)
+
+When I made the trailer for my game, I wanted the narrator to say “Listen closely” and leave the next five seconds to the in-game heartbeat. That gap is the point of TY Voice. You can direct each line, reserve time for the original sound, and redo a take without recording the whole track again.
+
+![TY Voice concept illustration showing separate takes and a shared timeline](docs/assets/studio.webp)
+
+Codex can turn your storyboard into a narration script. The Windows command line tool uses VoxCPM2 locally to generate a 48 kHz, 24-bit mono WAV, individual takes, SRT subtitles and a timing report. Speech synthesis works offline. Directing a script in Codex requires an active Codex session.
+
+## Get the Windows bundle
+
+Choose either mirror for `TY-Voice-1.0-Windows-NVIDIA-Offline.zip` (7.46 GB). The GitHub source archive omits model weights, the runtime, FFmpeg and voice profiles.
+
+| Mirror | Access code |
+| --- | --- |
+| [Baidu Netdisk](https://pan.baidu.com/s/19VqHliDUVFnhq31qvzXfWg?pwd=k65t) | `k65t` |
+| [Quark Drive](https://pan.quark.cn/s/8abc42efffc7?pwd=kWv1) | `kWv1` |
+
+Check the [SHA-256 checksum](docs/SHA256.txt) with `Get-FileHash` in PowerShell. You need Windows x64, a BF16-capable NVIDIA GPU and a driver compatible with CUDA 12.8. Tested on an RTX 4090. Allow 15 GB to extract the bundle, or 25 GB for both the ZIP and extracted files on the same drive.
+
+## Make a first recording
+
+1. Extract the entire folder to a short writable path such as `D:\TY-Voice`. Run `01_环境诊断.cmd` to check your system.
+2. Run `02_试听音色.cmd` to compare three synthetic Mandarin voices. The default is `自然女声`.
+3. For the optional Codex integration, run `00_安装Codex技能.cmd` and open a new session. Try `$ty-tts Narrate my storyboard in Mandarin. Leave seconds 7 through 12 silent for the game audio.`
+
+You can also use PowerShell from the extracted directory.
+
+```powershell
+.\ty-tts.cmd render --input ".\examples\两句入门.json" --out ".\demo"
+```
+
+Open `demo\完整人声.wav` and `demo\中文字幕.srt` together in your editor. The [timed example](examples/留白.json) shows how to separate on-screen `text` from `spoken` pronunciation and set `style` for each line. You can use TXT or SRT directly, too.
+
+To redo a take, edit the line in `配音导演稿.json` and render that file into the same output directory. Keep `.ty-cache` for unchanged takes. When a line still won't fit after up to 10% speed adjustment, the tool preserves the full take and returns `needs_timing`. Check `时间对齐报告.json` and adjust the shot before mixing.
+
+You can design a new voice or import a clean 5–12 second recording of yourself or someone who gave permission. Personal profiles live in `%LOCALAPPDATA%\TY-Voice` by default.
+
+## Source and credits
+
+See the [developer guide](DEVELOPMENT.md), [CLI guide in Chinese](使用说明.md), [Skill](skill/ty-tts/SKILL.md) and [issues](https://github.com/supart/ty-voice/issues). The original TY Voice code and Skill are [MIT licensed](LICENSE) by 方汤圆 ([@supart](https://github.com/supart)). [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) and other dependencies retain their [own terms](第三方组件.txt). Voice design was inspired by emwstudio/VoxEMW. Illustrations made with FHL Image Gen. This independent project is unaffiliated with OpenAI.

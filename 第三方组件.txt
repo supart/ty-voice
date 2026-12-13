@@ -1,0 +1,27 @@
+﻿TY Voice 1.0   |   方汤圆
+
+配音工具的 Python 源码位于 engine，技能在 skill/ty-tts，示例在 examples。
+使用本软件时，随附第三方组件分别适用各自的许可。
+
+OpenBMB VoxCPM2 模型和 VoxCPM 2.0.3 引擎
+models/VoxCPM2/LICENSE 与 README.md，Apache License 2.0。
+https://huggingface.co/openbmb/VoxCPM2
+https://www.modelscope.cn/models/OpenBMB/VoxCPM2
+https://github.com/OpenBMB/VoxCPM
+音色设计参考 emwstudio/VoxEMW 的调用方式。
+
+Python 3.11.9 Windows 嵌入版来自 python.org，许可位于 runtime/LICENSE.txt。
+Python 包版本见 versions.txt，许可见 runtime/Lib/site-packages 下各包的 dist-info、
+third-party/tokenizers-LICENSE.txt 及各组件目录。仅包含推理所用的运行环境。
+PyTorch 与 torchaudio 2.7.1+cu128 随附的 NVIDIA 运行库仅供本应用运行使用。
+CUDA 与 cuDNN 按 NVIDIA 的许可提供，详见 third-party 下的两份 EULA。
+
+FFmpeg 8.1 系列共享库构建，启用了 version3。应用以子进程调用 ffmpeg.exe。
+配置见 tools/ffmpeg/configuration.txt，许可见 tools/ffmpeg/COPYING.LGPLv3、
+COPYING.GPLv3 及 LICENSE.md。用户可以替换为兼容构建。
+third-party/FFmpeg-7c533d0f86.tar.gz 是对应 FFmpeg 版本的上游源码。
+third-party/FFmpeg-Builds-572b5a8.tar.gz 是参考构建脚本，未验证原构建环境的逐字节复现。
+https://github.com/FFmpeg/FFmpeg/commit/7c533d0f86f13a06ec93968f6194349665b3536a
+https://github.com/BtbN/FFmpeg-Builds
+libsndfile 1.2.2 的许可见 runtime/Lib/site-packages/_soundfile_data/COPYING。
+源码见 third-party/libsndfile-1.2.2.tar.gz。

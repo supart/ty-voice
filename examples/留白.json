@@ -1,0 +1,9 @@
+{
+  "voice": "自然女声",
+  "duration": 16,
+  "lines": [
+    {"start": 0, "end": 4, "text": "GPT 能听到心跳吗", "spoken": "G P T，能听到心跳吗？", "style": "像在问朋友"},
+    {"start": 4, "end": 7, "text": "仔细听", "style": "压低声音，轻声提醒"},
+    {"start": 12, "end": 16, "text": "听到了吗  它变快了", "spoken": "听到了吗？它变快了！", "style": "带一点惊喜"}
+  ]
+}

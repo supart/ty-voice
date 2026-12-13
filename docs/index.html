@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TY Voice — 给 GPT 一个人的嘴巴</title>
+  <meta name="description" content="方汤圆的本地视频配音工具。在线试听三种音色，下载 Windows 离线包，按分镜生成旁白、分句音频与字幕。">
+  <meta property="og:title" content="TY Voice · 给 GPT 一个人的嘴巴，再也不做哑巴视频">
+  <meta property="og:image" content="https://supart.github.io/ty-voice/assets/ty-voice.jpg">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="voice.css">
+  <script defer src="player.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img alt="" width="33" height="33" src="assets/mark.svg">TY Voice</a>
+    <nav aria-label="主导航">
+      <a href="#listen">试听</a><a href="#guide">用法</a><a href="#download">下载</a>
+      <a lang="en" href="https://github.com/supart/ty-voice/blob/main/README.en.md">EN</a>
+      <a href="https://github.com/supart/ty-voice">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">TY VOICE &nbsp;/&nbsp; 01 &nbsp; · &nbsp; LOCAL TTS</div>
+        <h1>给 GPT 一个人的嘴巴<br><span>再也不做哑巴视频</span></h1>
+        <p>你定分镜，Codex 设计每句的语气和停顿。<br>TY Voice 在本地生成整轨旁白、分句音频和字幕。</p>
+        <div class="actions">
+          <a class="button" href="#listen"><span aria-hidden="true">▶</span> 试听三种声音</a>
+          <a class="button outline" href="#download">下载离线包 <span aria-hidden="true">↓</span></a>
+        </div>
+        <small>Windows x64　/　NVIDIA BF16　/　7.46 GB</small>
+      </div>
+    </section>
+    <section class="wrap section" id="listen">
+      <div class="eyebrow">01 &nbsp;/&nbsp; VOICE TEST</div>
+      <div class="split">
+        <div>
+          <h2>同一句话，三种声音</h2>
+          <blockquote>给视频配音，最难的是什么？<br>是知道哪一秒，该留给画面。</blockquote>
+          <small>通用版预设 · 本地合成 · 无背景音乐</small>
+        </div>
+        <div class="tracks">
+          <div class="track">
+            <button type="button" disabled class="play" aria-label="播放自然女声"></button>
+            <a href="assets/natural.mp3">自然女声</a>
+            <div class="wave"><img alt="" src="assets/natural.svg"></div><time>4.91 s</time>
+            <audio preload="none" src="assets/natural.mp3"></audio>
+          </div>
+          <div class="track">
+            <button type="button" disabled class="play" aria-label="播放沉稳男声"></button>
+            <a href="assets/calm.mp3">沉稳男声</a>
+            <div class="wave"><img alt="" src="assets/calm.svg"></div><time>5.09 s</time>
+            <audio preload="none" src="assets/calm.mp3"></audio>
+          </div>
+          <div class="track">
+            <button type="button" disabled class="play" aria-label="播放活力解说"></button>
+            <a href="assets/bright.mp3">活力解说</a>
+            <div class="wave"><img alt="" src="assets/bright.svg"></div><time>5.02 s</time>
+            <audio preload="none" src="assets/bright.mp3"></audio>
+          </div>
+          <div id="error" role="status"></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="guide">
+      <div class="split work">
+        <div>
+          <div class="eyebrow">02 &nbsp;/&nbsp; DIRECTION</div>
+          <h2>把这五秒，留给心跳</h2>
+          <p>做《掌心》时，我想让观众听清逐渐加快的心跳。说完「仔细听」，旁白就该停下来。把这个要求写进导演稿，剪辑时直接对齐画面就行。</p>
+          <p>字幕可以写 GPT，发音可以拆成 G P T。哪句不满意，改那一句的语气，在原目录重配。</p>
+          <a class="textlink" href="https://github.com/supart/ty-voice/blob/main/examples/留白.json">查看这份 16 秒导演稿 ↗</a>
+        </div>
+        <figure>
+          <img loading="lazy" width="2048" height="1152" src="assets/studio.webp" alt="三种演绎汇入同一条剪辑时间线的概念插图">
+          <figcaption><span>00:00　提问</span><span>00:04　仔细听</span><span>00:07　留白</span><span>00:12　接话</span></figcaption>
+        </figure>
+      </div>
+      <div class="prompt">
+        <div><b>在 Codex 里试一句</b><button class="copy" data-for="cue">复制指令</button></div>
+        <p id="cue">$ty-tts 用自然女声配一段 16 秒的游戏旁白，开头问「GPT 能听到心跳吗」，第 4 秒轻声说「仔细听」，第 7 到第 12 秒留给游戏原声，最后说「听到了吗？它变快了！」。给我人声、字幕和导演稿。</p>
+      </div>
+    </section>
+    <section class="wrap section" id="download">
+      <div class="eyebrow">03 &nbsp;/&nbsp; WINDOWS x64</div>
+      <h2>下载 TY Voice 1.0</h2>
+      <p>两个网盘任选一个。整合包 7.46 GB，解压约 10.55 GB。下载和解压在同一盘时，建议预留 25 GB。</p>
+      <p>需要支持 BF16 的 NVIDIA 显卡和兼容 CUDA 12.8 的驱动。已在 RTX 4090 上验证。</p>
+      <div class="mirrors">
+        <div><a class="button" href="https://pan.baidu.com/s/19VqHliDUVFnhq31qvzXfWg?pwd=k65t">百度网盘 ↗</a>
+          <span>提取码 <code id="baidu">k65t</code></span><button data-for="baidu" class="copy" aria-label="复制百度网盘提取码">复制</button></div>
+        <div><a class="button" href="https://pan.quark.cn/s/8abc42efffc7?pwd=kWv1">夸克网盘 ↗</a>
+          <span>提取码 <code id="quark">kWv1</code></span><button data-for="quark" class="copy" aria-label="复制夸克网盘提取码">复制</button></div>
+      </div>
+      <div class="file">TY-Voice-1.0-Windows-NVIDIA-Offline.zip &nbsp; · &nbsp; <a href="SHA256.txt">SHA-256 校验值 ↗</a></div>
+      <ol>
+        <li>完整解压到可写目录，双击 <code>01_环境诊断.cmd</code> 检查环境。</li>
+        <li>双击 <code>02_试听音色.cmd</code>，等待模型加载并打开试听文件夹。</li>
+        <li>双击 <code>00_安装Codex技能.cmd</code>，打开新会话，粘贴上面的配音指令。</li>
+      </ol>
+      <p>不用 Codex 也能离线合成。<a class="textlink" href="https://github.com/supart/ty-voice#录出第一句">查看命令行用法 ↗</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><span>方汤圆　/　TY Voice</span><span lang="en">Local narration for your videos.</span>
+    <a href="https://github.com/supart/ty-voice/blob/main/LICENSE">MIT</a><a href="https://github.com/supart/ty-voice/issues">反馈 ↗</a>
+  </footer>
+</body>
+</html>
