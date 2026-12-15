@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>TY Voice — 给 GPT 一个人的嘴巴</title>
-  <meta name="description" content="方汤圆的本地视频配音工具。在线试听三种音色，下载 Windows 离线包，按分镜生成旁白、分句音频与字幕。">
+  <meta name="description" content="方汤圆的本地视频配音工具。支持 Windows 和 Apple Silicon Mac，在线试听音色，按分镜生成旁白、分句音频与字幕。">
   <meta property="og:title" content="TY Voice · 给 GPT 一个人的嘴巴，再也不做哑巴视频">
   <meta property="og:image" content="https://supart.github.io/ty-voice/assets/ty-voice.jpg">
   <link rel="icon" href="assets/mark.svg">
@@ -15,7 +15,7 @@
   <header class="wrap">
     <a class="brand" href="#top"><img alt="" width="33" height="33" src="assets/mark.svg">TY Voice</a>
     <nav aria-label="主导航">
-      <a href="#listen">试听</a><a href="#guide">用法</a><a href="#download">下载</a>
+      <a href="#listen">试听</a><a href="#guide">用法</a><a href="#download">下载</a><a href="#mac-download">Mac</a>
       <a lang="en" href="https://github.com/supart/ty-voice/blob/main/README.en.md">EN</a>
       <a href="https://github.com/supart/ty-voice">GitHub ↗</a>
     </nav>
@@ -101,6 +101,22 @@
         <li>双击 <code>00_安装Codex技能.cmd</code>，打开新会话，粘贴上面的配音指令。</li>
       </ol>
       <p>不用 Codex 也能离线合成。<a class="textlink" href="https://github.com/supart/ty-voice#录出第一句">查看命令行用法 ↗</a></p>
+    </section>
+    <section class="wrap section" id="mac-download">
+      <div class="eyebrow">04 &nbsp;/&nbsp; MACOS APPLE SILICON</div>
+      <h2>下载 TY Voice Mac 0.1.0</h2>
+      <p>Mac 版作为新增平台提供，使用 Apple Silicon 本地合成和转写。默认声音是「短视频男青年」，Windows 和 Mac 共用 <code>$ty-tts</code> Skill。</p>
+      <p>Mac 离线包只提供夸克网盘下载，提取码 <code>aDJm</code>。适用于 Apple Silicon，构建目标为 macOS 14.0 及以上。</p>
+      <div class="mirrors">
+        <div><a class="button" href="https://pan.quark.cn/s/17c608a41a9e">夸克网盘 ↗</a>
+          <span>提取码 <code id="mac-quark">aDJm</code></span><button data-for="mac-quark" class="copy" aria-label="复制 Mac 版夸克网盘提取码">复制</button></div>
+      </div>
+      <div class="file">TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip &nbsp; · &nbsp; <a href="https://github.com/supart/ty-voice/blob/main/macos/README.md">Mac 版说明 ↗</a></div>
+      <ol>
+        <li>完整解压后双击 <code>01_环境诊断.command</code> 检查环境和模型。</li>
+        <li>双击 <code>02_试听音色.command</code> 试听默认声音。</li>
+        <li>需要 Codex 时双击 <code>00_安装Codex技能.command</code>，打开新对话后使用 <code>$ty-tts</code>。</li>
+      </ol>
     </section>
   </main>
   <footer class="wrap"><span>方汤圆　/　TY Voice</span><span lang="en">Local narration for your videos.</span>

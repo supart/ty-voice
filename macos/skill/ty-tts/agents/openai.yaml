@@ -1,0 +1,6 @@
+interface:
+  display_name: "TY Voice · 配音导演"
+  short_description: "用你的声音演绎视频旁白，按分镜控制语气和停顿，生成音轨和字幕"
+  default_prompt: "使用 $ty-tts 根据我的视频分镜设计每句情绪，用默认声音配音并交付人声和字幕。"
+policy:
+  allow_implicit_invocation: true

@@ -8,6 +8,20 @@ When I made the trailer for my game, I wanted the narrator to say “Listen clos
 
 Codex can turn your storyboard into a narration script. The Windows command line tool uses VoxCPM2 locally to generate a 48 kHz, 24-bit mono WAV, individual takes, SRT subtitles and a timing report. Speech synthesis works offline. Directing a script in Codex requires an active Codex session.
 
+
+## macOS Apple Silicon · TY Voice Mac 0.1.0
+
+The Mac edition is added under [`macos/`](macos/README.en.md) and leaves the Windows layout, commands and download instructions above unchanged. It uses local MLX Qwen3-TTS with local Qwen3-ASR. The default voice is `短视频男青年`, and both platforms use the `$ty-tts` Skill.
+
+The Mac offline bundle is available only from Quark Drive:
+
+| Apple Silicon Mac · v0.1.0 | Access code | File |
+| --- | --- | --- |
+| [Quark Drive](https://pan.quark.cn/s/17c608a41a9e) | `aDJm` | `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+
+Extract the bundle, run `01_环境诊断.command`, and use `02_试听音色.command` for the default voice. Run `00_安装Codex技能.command` before using `$ty-tts` in a new Codex conversation. See the [Mac guide](macos/README.en.md) for commands, checksums and third-party notices.
+
+
 ## Get the Windows bundle
 
 Choose either mirror for `TY-Voice-1.0-Windows-NVIDIA-Offline.zip` (7.46 GB). The GitHub source archive omits model weights, the runtime, FFmpeg and voice profiles.

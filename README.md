@@ -6,6 +6,19 @@
 
 **再也不做哑巴视频。** 把分镜交给 Codex，让它写出每句的读法、语气和停顿。TY Voice 在你的 Windows 电脑上合成旁白，交付整轨 WAV、分句音频和 SRT 字幕。改一句台词，就重配那一句。
 
+## macOS Apple Silicon · TY Voice Mac 0.1.0
+
+Mac 版作为新增平台保留在 [`macos/`](macos/README.md)，不改变上面的 Windows 版目录、命令和下载方式。它使用 Apple Silicon 本地 MLX Qwen3-TTS，带本地 Qwen3-ASR，默认声音是「短视频男青年」，Windows 和 Mac 都通过 `$ty-tts` Skill 调用。
+
+Mac 离线包只提供夸克网盘下载：
+
+| Apple Silicon Mac · v0.1.0 | 提取码 | 文件 |
+| --- | --- | --- |
+| [夸克网盘下载](https://pan.quark.cn/s/17c608a41a9e) | `aDJm` | `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+
+解压后双击 `01_环境诊断.command` 检查环境，双击 `02_试听音色.command` 试听默认声音。需要 Codex 时双击 `00_安装Codex技能.command`，然后在新对话中使用 `$ty-tts`。Mac 版支持 Apple Silicon，构建目标为 macOS 14.0 及以上；详细命令、SHA-256 和第三方许可见 [Mac 版说明](macos/README.md)。
+
+
 我是方汤圆。做《掌心》的宣传片时，我想让观众听清游戏里逐渐加快的心跳。旁白说完「仔细听」，就该安静五秒。于是我给配音工具加了一条时间轴，让它既知道什么时候开口，也知道什么时候停。
 
 > **听听同一段话的三种读法**　「给视频配音，最难的是什么？是知道哪一秒，该留给画面。」

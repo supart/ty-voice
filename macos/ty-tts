@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")" && pwd -P)"
+if [[ -d "$root/runtime" || -e "$root/versions.txt" ]]; then
+  python_bin="$root/runtime/bin/python3.12"
+  export TY_VOICE_MAC_MODEL_HOME="$root/models"
+else
+  python_bin="${TY_VOICE_MAC_PYTHON:-$root/.venv/bin/python}"
+fi
+if [[ ! -x "$python_bin" ]]; then
+  echo '找不到 Python 运行时。请完整解压离线包，源码版请运行 scripts/setup.sh。' >&2
+  exit 1
+fi
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+exec "$python_bin" -I -B -X utf8 -c 'import sys; sys.path.insert(0,sys.argv.pop(1)); from engine.main import main; sys.exit(main())' "$root" "$@"
