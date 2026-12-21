@@ -9,6 +9,16 @@ When I made the trailer for my game, I wanted the narrator to say “Listen clos
 Codex can turn your storyboard into a narration script. The Windows command line tool uses VoxCPM2 locally to generate a 48 kHz, 24-bit mono WAV, individual takes, SRT subtitles and a timing report. Speech synthesis works offline. Directing a script in Codex requires an active Codex session.
 
 
+## Optional Windows 1.1 Thai extension
+
+Already using Windows 1.0? Download only **`TY-Voice-1.1-Thai-Extension.zip`** from [Releases](https://github.com/supart/ty-voice/releases) and check the [SHA-256](docs/SHA256.txt). New users need the [Windows 1.0 bundle](#get-the-windows-bundle) first. The add-on uses the existing runtime, voices and VoxCPM2 model.
+
+1. Extract `Thai-Extension` inside `TY-Voice`, alongside `runtime`.
+2. In `Thai-Extension`, run `00_安装泰语扩展.cmd` to register the Skill, `01_环境诊断.cmd` to check it, and `02_泰语试听.cmd` to hear the sample.
+3. Start a new Codex session and try `$ty-tts Read this in Thai: สวัสดีครับ`. For offline CLI use, run `.\Thai-Extension\ty-tts.cmd render --input .\Thai-Extension\examples\thai.json --out .\demo-th`. The original launcher still runs 1.0.
+
+Thai script or `language: "th"` selects [SiangTTS by dubbing-ai](https://huggingface.co/dubbing-ai/SiangTTS-VoxCPM2-Thai-LoRA) automatically. Its unmodified LoRA weights are licensed separately under CC BY-SA 4.0. Chinese and English use the base model by default. For multi-line narration without a reference, the first take anchors the speaker; `seed` controls reproducibility. No Thai speaker recordings are bundled. Run `03_卸载泰语扩展.cmd` before removing the add-on to restore the previous Skill registration.
+
 ## macOS Apple Silicon · TY Voice Mac 0.1.0
 
 The Mac edition is added under [`macos/`](macos/README.en.md) and leaves the Windows layout, commands and download instructions above unchanged. It uses local MLX Qwen3-TTS with local Qwen3-ASR. The default voice is `短视频男青年`, and both platforms use the `$ty-tts` Skill.
@@ -47,7 +57,7 @@ You can also use PowerShell from the extracted directory.
 
 Open `demo\完整人声.wav` and `demo\中文字幕.srt` together in your editor. The [timed example](examples/留白.json) shows how to separate on-screen `text` from `spoken` pronunciation and set `style` for each line. You can use TXT or SRT directly, too.
 
-To redo a take, edit the line in `配音导演稿.json` and render that file into the same output directory. Keep `.ty-cache` for unchanged takes. When a line still won't fit after up to 10% speed adjustment, the tool preserves the full take and returns `needs_timing`. Check `时间对齐报告.json` and adjust the shot before mixing.
+To redo a take, edit the line in `配音导演稿.json` and render that file into the same output directory. Keep `.ty-cache` for unchanged takes. The 1.1 extension preserves full takes at their original speed. If it returns `needs_timing`, check `时间对齐报告.json`, shorten the script and render again, or extend the shot. The 1.0 launcher retains its original timing behavior.
 
 You can design a new voice or import a clean 5–12 second recording of yourself or someone who gave permission. Personal profiles live in `%LOCALAPPDATA%\TY-Voice` by default.
 

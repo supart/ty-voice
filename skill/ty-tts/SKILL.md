@@ -2,7 +2,7 @@
 name: ty-tts
 description: "TY Voice 本地人声合成。用户要求给视频做旁白、读稿、按分镜生成语音和字幕、校正中英混读或英文发音、克隆或设计音色、重配某句时使用。支持显式 $ty-tts。纯文字润色、只做字幕或只混音无需触发。"
 metadata:
-  version: "0.1.1"
+  version: "0.3.2"
 ---
 
 # TY Voice · 你给声线，Codex 负责演绎
@@ -13,11 +13,30 @@ metadata:
 
 ## 先选声线
 
-用户指定的声线优先；未指定时沿用 `voices` 返回的 default，不从示例推断。Mac 0.1.0 离线版首次使用的默认音色是「短视频男青年」；已有默认设置优先。只有用户要求改变长期默认值时，才用 `voices --default 名称`。
+用户指定的声线优先；普通中英文稿未指定时沿用 `voices` 返回的 default，不从示例推断。泰语按下方规则选择。Mac 0.1.0 离线版首次使用的默认音色是「短视频男青年」；已有默认设置优先。只有用户要求改变长期默认值时，才用 `voices --default 名称`。
 
 用户提供录音时，选择干净、单人、无配乐的连续片段，优先 5–12 秒。先查询已有音色，避免意外覆盖。已知所选片段的准确逐字稿时可用 `--transcript`，不要编造。Mac 版需要准确逐字稿；若没有，可在安装版本支持本地 ASR 时用 `--transcribe`，再通过 `voices` 核对识别结果。Mac 版每个名称保留一个参考样本；Windows 版可按样本标签保存不同录音。未经用户要求，不使用 `--replace`。
 
 文字设计音色、多情绪样本和 `style` 的实际效果随运行时而异。Windows 版支持 `design` 和文字情绪引导；Mac Base 版以参考录音克隆为主，不支持文字设计音色或完整情绪指令，`style` 只作为导演记录。Mac 上需要调整表达时，修改 `spoken` 的标点、分句和停顿，或使用获授权的参考样本。
+
+## Windows 1.1 扩展：泰语与单人旁白
+
+通过 `scripts/ty-tts.cmd` 调用当前注册的引擎。泰语任务先检查 `doctor` 的 `ok` 和 `adapter.available`，再运行 `voices --language th`。若入口仍是原版 1.0，提示用户从 TY Voice 的 GitHub Releases 下载 `TY-Voice-1.1-Thai-Extension.zip`，解压到原版目录并运行 `Thai-Extension\00_安装泰语扩展.cmd`。仅复制 Skill 不会增加引擎能力。不要在 macOS 调用这些 Windows 扩展命令。
+
+`text` 或 `spoken` 中含泰文且未指定语言（或为 `auto`），或者 `language` 为 `th`，自动选择 SiangTTS。泰语不需要手填适配器；中英文仍用 `base`。优先级是 CLI `--adapter`、单句 `adapter`、全稿 `adapter`、自动检测。仅在明确要求对照时使用 `--adapter base`；LoRA 不可用时保留错误并提示修复，不能静默回退。
+
+泰语字幕写在 `text`，读音写在 `spoken`。已有 `spoken` 只做 NFC 规范化；型号、价格、号码和品牌应逐句核读。`thai/pronunciation-dictionary.json` 仅应用经母语者确认的 `approved: true` 项。按自然停顿分句。泰语 `style` 是导演备注，不要把它拼进朗读词。
+
+```json
+{"language":"th","seed":42,"lines":[
+  {"text":"ยินดีต้อนรับสู่ TY Voice","spoken":"ยินดีต้อนรับสู่ ที วาย วอยซ์"},
+  {"text":"ลองฟังตัวอย่างเสียงภาษาไทยกันครับ"}
+]}
+```
+
+没有泰语参考录音时省略 `voice`，不套用中文默认声线。`thai_voice_slots` 是待录制意图，不是可保证性别的预设。导入已获授权的泰语单人干声时用 `import --language th --name "泰语旁白A" --audio "参考.wav" --transcript "准确泰语逐字稿"`，从 `voices` 列出的真实样本中选用。
+
+单人旁白在一次 `render` 中提交全部分句。泰语无参考时自动复用首句音频及准确文本作为声音锚点；中英文无参考可在顶层写 `"zero_shot": true`。显式 `--voice` 或逐句 `voice` 优先。不同说话人使用独立锚点。`seed` 负责复现，逐句值优先于整轨值，不能单靠固定种子维持音色。改动首句时要重新合成依赖该锚点的句子。
 
 ## 把画面变成一份导演稿
 
@@ -56,6 +75,6 @@ ty="<Skill目录>/scripts/ty-tts"
 
 ## 交付与返工
 
-检查退出码、JSON 的 `status`、`conflicts`、音轨时长和静音区。正常交付整轨 WAV、SRT、分句音频、导演稿和时间对齐报告。`needs_timing` 表示有时间冲突；保留完整试听，指出报告中的超时句和秒数。保留用户原文，未经要求不要删改文案、强行加速或覆盖视频。
+检查退出码、JSON 的 `ok`、`status`、`conflicts`、音轨时长和静音区。正常交付整轨 WAV、UTF-8 SRT、分句音频、导演稿和时间对齐报告。人声保留合成原速，时间轴和混音不加速、不减速、不伸缩、不截断。`needs_timing` 时保留完整试听，指出超时句和秒数。可改稿时先精简 `text` 和 `spoken` 后重新合成，保留事实及必要读音；必须忠于原文时调整镜头或留白。字幕按实际音频对齐。未解决的冲突不得报为 `ready`。
 
 返工时基于 `配音导演稿.json` 修改目标句，在同一输出目录重新合成；检查 `cached` 和逐句缓存命中情况，保留未改动的句子，避免无故使用 `--fresh`。合成器只生成干声；混音和成片按用户另行要求处理。

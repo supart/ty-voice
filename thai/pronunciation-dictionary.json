@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "default_apply": false,
+  "notice": "所有读法均为可编辑草案；未经泰语母语者确认不自动替换，也不视作正式标准。",
+  "entries": [
+    {"source": "JMC", "reading": "เจ เอ็ม ซี", "approved": false, "status": "待母语者确认"},
+    {"source": "GPS", "reading": "จี พี เอส", "approved": false, "status": "待母语者确认"},
+    {"source": "ABS", "reading": "เอ บี เอส", "approved": false, "status": "待母语者确认"},
+    {"source": "12V", "reading": "", "approved": false, "status": "待母语者补充"},
+    {"source": "24V", "reading": "", "approved": false, "status": "待母语者补充"},
+    {"source": "3.5 ตัน", "reading": "", "approved": false, "status": "待母语者补充"},
+    {"source": "150 แรงม้า", "reading": "", "approved": false, "status": "待母语者补充"},
+    {"source": "350,000 บาท", "reading": "", "approved": false, "status": "待母语者补充"}
+  ]
+}

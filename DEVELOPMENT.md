@@ -24,6 +24,21 @@ foreach ($part in $parts) {
 
 第一次运行 `doctor` 时应识别显卡与模型。示例用时 16 秒，在本机验证的第 7 至 12 秒没有旁白。不同设备的生成时长可能有变化，先检查 `status` 与 `conflicts`，再把人声放进剪辑软件。
 
+## 构建 1.1 泰语独立扩展
+
+在仓库根目录打开 PowerShell。无需复制原版运行环境，将 `TY_VOICE_BASE` 指向解压后的 1.0 根目录即可。模型获取脚本在缺少文件时联网，已有完整缓存时只校验。测试需要底模、原版音色和已校验的适配器。
+
+```powershell
+$env:TY_VOICE_BASE = 'D:\TY-Voice'
+$py = Join-Path $env:TY_VOICE_BASE 'runtime\python.exe'
+.\tools\install-siangtts.cmd
+.\ty-tts.cmd doctor --require-thai
+& $py -I -B -X utf8 -m unittest discover -s tests/unit -v
+& $py -I -B -X utf8 .\tools\package_thai.py --out .\dist\v1.1
+```
+
+`engine/siang.py` 固定模型来源、提交和四个文件的 SHA-256。`models/` 只存本地下载缓存。打包器从源码、`extensions/thai/` 和已校验的适配器目录逐项取文件，生成单个 ZIP 和 `SHA256.txt`。发布前将新摘要同步到 `docs/SHA256.txt`，保留原 1.0 的摘要。扩展中的 `tools/install-thai.py` 单独管理 Skill 注册，不替换 1.0 的 `engine/install.py`。
+
 ## 自备依赖
 
 | 相对路径 | 1.0 使用的文件 |

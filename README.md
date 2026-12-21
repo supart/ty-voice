@@ -6,6 +6,16 @@
 
 **再也不做哑巴视频。** 把分镜交给 Codex，让它写出每句的读法、语气和停顿。TY Voice 在你的 Windows 电脑上合成旁白，交付整轨 WAV、分句音频和 SRT 字幕。改一句台词，就重配那一句。
 
+## Windows 1.1 · 可选泰语离线扩展
+
+已经有 Windows 1.0 的用户，只需在 [GitHub Releases](https://github.com/supart/ty-voice/releases) 下载 **`TY-Voice-1.1-Thai-Extension.zip`**（[SHA-256](docs/SHA256.txt)）。新用户先[下载 1.0 整合包](#下载整合包)。两个包共用同一份 VoxCPM2 和运行时。
+
+1. 将 ZIP 内的 `Thai-Extension` 文件夹放到 `TY-Voice` 内，与 `runtime` 并列。
+2. 双击 `Thai-Extension\00_安装泰语扩展.cmd`，再运行扩展内的 `01_环境诊断.cmd` 和 `02_泰语试听.cmd`。
+3. 在新的 Codex 会话输入 `$ty-tts 用泰语读：สวัสดีครับ ยินดีต้อนรับครับ`。命令行使用 `.\Thai-Extension\ty-tts.cmd`；原目录下的入口仍为 1.0。
+
+扩展自动识别泰文或 `language: "th"`，启用 [SiangTTS](https://huggingface.co/dubbing-ai/SiangTTS-VoxCPM2-Thai-LoRA)；中英文默认使用原底模。多句无参考旁白复用首句声音，`seed` 用于复现。没有附赠真人泰语声线。权重由 dubbing-ai 提供，单独遵循 CC BY-SA 4.0。查看[安装、使用与卸载](extensions/thai/使用说明.md)及[泰语示例](examples/thai.json)。
+
 ## macOS Apple Silicon · TY Voice Mac 0.1.0
 
 Mac 版作为新增平台保留在 [`macos/`](macos/README.md)，不改变上面的 Windows 版目录、命令和下载方式。它使用 Apple Silicon 本地 MLX Qwen3-TTS，带本地 Qwen3-ASR，默认声音是「短视频男青年」，Windows 和 Mac 都通过 `$ty-tts` Skill 调用。
@@ -93,7 +103,7 @@ $ty-tts 用活力解说给我的游戏视频配音
 | --- | --- |
 | 只有一篇稿子 | 直接读 UTF-8 TXT。已有时间轴就用 SRT，逐句控制表演用 JSON。 |
 | 第三句太平了 | 改 `配音导演稿.json` 中第三句的 `style` 或 `seed`，用原输出目录重新 `render`。保留 `.ty-cache`，其他句子可复用。 |
-| 台词塞不进镜头 | 最多尝试加速 10%。仍超时会保留完整读法，输出 `完整试听_待调整.wav`，并在 `时间对齐报告.json` 里列出冲突。先调整分镜再核对留白。 |
+| 台词塞不进镜头 | 1.1 扩展保持原速，超时输出 `完整试听_待调整.wav`，并在 `时间对齐报告.json` 中标出冲突。先精简文案再重新合成，必要时延长镜头。原 1.0 入口仍沿用旧对齐策略。 |
 | 想用自己的声音 | 导入本人或已获授权的单人干声，推荐 5–12 秒。也可用文字设计音色。个人音色默认保存在 `%LOCALAPPDATA%\TY-Voice`。 |
 
 ## 继续探索

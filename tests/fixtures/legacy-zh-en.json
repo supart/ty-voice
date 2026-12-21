@@ -1,0 +1,12 @@
+{
+  "lines": [
+    {
+      "text": "这是一段旧版中文稿，原版 VoxCPM2 仍可正常合成。",
+      "spoken": "这是一段旧版中文稿，原版 VoxCPM2 仍可正常合成。"
+    },
+    {
+      "text": "This is an English compatibility check with the original VoxCPM2 voice.",
+      "spoken": "This is an English compatibility check with the original VoxCPM2 voice."
+    }
+  ]
+}

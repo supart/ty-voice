@@ -25,3 +25,10 @@ https://github.com/FFmpeg/FFmpeg/commit/7c533d0f86f13a06ec93968f6194349665b3536a
 https://github.com/BtbN/FFmpeg-Builds
 libsndfile 1.2.2 的许可见 runtime/Lib/site-packages/_soundfile_data/COPYING。
 源码见 third-party/libsndfile-1.2.2.tar.gz。
+
+Windows 1.1 可选泰语扩展（单独发布，原 1.0 包不含此适配器）
+SiangTTS LoRA：dubbing-ai / SiangTTS-VoxCPM2-Thai-LoRA，原样分发。
+https://huggingface.co/dubbing-ai/SiangTTS-VoxCPM2-Thai-LoRA/tree/7629a2421954ade454b9b46853aeddadbabec711
+权重：CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/
+随扩展保留 README.md、LICENSE 和 model-manifest.json。TY Voice 的 MIT 许可不覆盖该权重。
+底模：openbmb/VoxCPM2（Apache-2.0），复用原版目录，不在扩展中重新打包。
