@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PACKAGE_ROOT="$(cd "$(dirname "$0")" && pwd)"
+
+if [ -x "$PACKAGE_ROOT/runtime/bin/python3.12" ]; then
+  PYTHON_BIN="$PACKAGE_ROOT/runtime/bin/python3.12"
+  export PYTHONHOME="$PACKAGE_ROOT/runtime"
+  export PYTHONPATH="$PACKAGE_ROOT/runtime/lib/python3.12/site-packages:$PACKAGE_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+elif [ -x "$PACKAGE_ROOT/../.venv/bin/python" ]; then
+  PYTHON_BIN="$PACKAGE_ROOT/../.venv/bin/python"
+  export PYTHONPATH="$PACKAGE_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+else
+  PYTHON_BIN="${TY_ASR_PYTHON:-python3}"
+  export PYTHONPATH="$PACKAGE_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+fi
+
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+exec "$PYTHON_BIN" -m asr.main "$@"

@@ -20,6 +20,28 @@ Mac 离线包只通过夸克网盘提供：[打开下载页](https://pan.quark.c
 
 新音色库默认使用「短视频男青年」，参考文件为 `voices/短视频男青年/短视频up主男青年.wav`。已有默认设置会保留。音色库在 `~/Library/Application Support/TY-Voice-Mac/`，可用 `TY_VOICE_MAC_HOME` 指定独立目录。要核对下载，在 ZIP 和同名 `.sha256` 所在目录运行 `shasum -a 256 -c TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256`。
 
+
+## 本地 ASR：把视频变成可分析的旁白文稿
+
+Mac 版的 ASR 是独立能力，支持音频以及 MP4、MOV 等视频的第一条音轨。源码目录中可以这样运行：
+
+```bash
+./ASR/asr-mac doctor
+./ASR/asr-mac transcribe --input 视频.mp4 --format json --output 旁白转写.json
+```
+
+ASR 离线包单独下载：[夸克网盘](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH)，提取码 `mYQH`。文件名为 `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`，对应 [SHA-256](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256)。完整解压后，设置 `TY_ASR_ROOT` 指向解压目录即可运行。离线包只支持 macOS Apple Silicon，模型和运行时不放进 GitHub 源码仓库，Windows 版本单独发布。
+
+在 Codex 中可以直接说：
+
+```text
+$ty-tts
+用 TY Voice 提取这个视频的旁白，整理成文稿，标出识别不确定的地方。
+分析它的开场钩子、目标人群、痛点、悬念、信息推进和结尾引导。
+引用具体旁白支撑判断，最后整理出我可以借鉴的文案结构。
+将观察和推测分开，没有播放数据时，把走红原因写成推测。
+```
+
 ## 终端用法
 
 在解压目录执行。`ty-tts-mac` 兼容原有调用。返回值是 UTF-8 JSON，运行日志写到标准错误。

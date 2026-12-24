@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TY Voice — 给 GPT 一个人的嘴巴</title>
-  <meta name="description" content="方汤圆的本地视频配音工具。支持 Windows 和 Apple Silicon Mac，在线试听音色，按分镜生成旁白、分句音频与字幕。">
-  <meta property="og:title" content="TY Voice · 给 GPT 一个人的嘴巴，再也不做哑巴视频">
-  <meta property="og:image" content="https://supart.github.io/ty-voice/assets/ty-voice.jpg">
+  <title>TY Voice — 给 GPT 一张嘴，也给它一双耳朵</title>
+  <meta name="description" content="TY Voice 是本地视频旁白工具：让 GPT 生成旁白、字幕和时间轴，也能把视频旁白转成可核对、可分析的文字。">
+  <meta property="og:title" content="TY Voice · 给 GPT 一张嘴，也给它一双耳朵">
+  <meta property="og:description" content="本地配音 × 视频旁白转写。Windows 与 Apple Silicon Mac 都能离线工作。">
+  <meta property="og:image" content="https://supart.github.io/ty-voice/assets/ty-voice-cover.png">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="voice.css">
   <script defer src="player.js"></script>
@@ -15,7 +16,7 @@
   <header class="wrap">
     <a class="brand" href="#top"><img alt="" width="33" height="33" src="assets/mark.svg">TY Voice</a>
     <nav aria-label="主导航">
-      <a href="#listen">试听</a><a href="#guide">用法</a><a href="#download">下载</a><a href="#mac-download">Mac</a>
+      <a href="#listen">试听</a><a href="#understand">听懂视频</a><a href="#download">下载</a><a href="#mac-download">Mac</a>
       <a lang="en" href="https://github.com/supart/ty-voice/blob/main/README.en.md">EN</a>
       <a href="https://github.com/supart/ty-voice">GitHub ↗</a>
     </nav>
@@ -23,18 +24,36 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">TY VOICE &nbsp;/&nbsp; 01 &nbsp; · &nbsp; LOCAL TTS</div>
-        <h1>给 GPT 一个人的嘴巴<br><span>再也不做哑巴视频</span></h1>
-        <p>你定分镜，Codex 设计每句的语气和停顿。<br>TY Voice 在本地生成整轨旁白、分句音频和字幕。</p>
+        <div class="eyebrow">TY VOICE &nbsp;/&nbsp; LOCAL VOICE + LOCAL ASR</div>
+        <h1>给 GPT 一张嘴<br><span>也给它一双耳朵</span></h1>
+        <p>你给分镜，它安排语气、停顿和字幕。<br>你给视频，它提取旁白、整理文稿并分析内容结构。</p>
         <div class="actions">
           <a class="button" href="#listen"><span aria-hidden="true">▶</span> 试听三种声音</a>
-          <a class="button outline" href="#download">下载离线包 <span aria-hidden="true">↓</span></a>
+          <a class="button outline" href="#understand">看视频分析用法 <span aria-hidden="true">↘</span></a>
         </div>
-        <small>Windows x64　/　NVIDIA BF16　/　7.46 GB</small>
+        <small>Windows x64　/　Apple Silicon Mac　/　本地离线运行</small>
+      </div>
+    </section>
+    <section class="wrap section capabilities" id="understand">
+      <div class="eyebrow">01 &nbsp;/&nbsp; TWO LOCAL ABILITIES</div>
+      <h2>让 GPT 开口，也让它听懂</h2>
+      <div class="capability-grid">
+        <article class="capability">
+          <span class="capability-number">01</span>
+          <h3>给 GPT 一张嘴</h3>
+          <p>把分镜、语气和留白交给 Codex。TY Voice 在本地交付整轨 WAV、分句音频、SRT 字幕、导演稿和时间对齐报告。</p>
+          <a class="textlink" href="#guide">按分镜生成旁白 ↘</a>
+        </article>
+        <article class="capability">
+          <span class="capability-number">02</span>
+          <h3>给 GPT 一双耳朵</h3>
+          <p>把视频交给 Codex。ASR 先提取第一条音轨，再整理待核对的旁白文稿，最后分析钩子、受众、信息推进和结尾引导。</p>
+          <a class="textlink" href="#asr-prompt">复制视频分析指令 ↘</a>
+        </article>
       </div>
     </section>
     <section class="wrap section" id="listen">
-      <div class="eyebrow">01 &nbsp;/&nbsp; VOICE TEST</div>
+      <div class="eyebrow">02 &nbsp;/&nbsp; VOICE TEST</div>
       <div class="split">
         <div>
           <h2>同一句话，三种声音</h2>
@@ -67,7 +86,7 @@
     <section class="wrap section" id="guide">
       <div class="split work">
         <div>
-          <div class="eyebrow">02 &nbsp;/&nbsp; DIRECTION</div>
+          <div class="eyebrow">03 &nbsp;/&nbsp; DIRECTION</div>
           <h2>把这五秒，留给心跳</h2>
           <p>做《掌心》时，我想让观众听清逐渐加快的心跳。说完「仔细听」，旁白就该停下来。把这个要求写进导演稿，剪辑时直接对齐画面就行。</p>
           <p>字幕可以写 GPT，发音可以拆成 G P T。哪句不满意，改那一句的语气，在原目录重配。</p>
@@ -83,8 +102,22 @@
         <p id="cue">$ty-tts 用自然女声配一段 16 秒的游戏旁白，开头问「GPT 能听到心跳吗」，第 4 秒轻声说「仔细听」，第 7 到第 12 秒留给游戏原声，最后说「听到了吗？它变快了！」。给我人声、字幕和导演稿。</p>
       </div>
     </section>
+    <section class="wrap section" id="asr-prompt">
+      <div class="split asr-section">
+        <div>
+          <div class="eyebrow">04 &nbsp;/&nbsp; VIDEO UNDERSTANDING</div>
+          <h2>把视频旁白变成可分析的文字</h2>
+          <p>聊天窗口能读取视频时，直接上传视频。Mac 本地工作时，使用独立的 ASR 离线包读取 MP4、MOV、M4A、MP3 或 WAV 的第一条音轨。</p>
+          <p>转写结果会保留语言、全文和时长；不确定的专名、数字和听不清片段要标出来。没有播放数据时，传播原因只写成推测。</p>
+        </div>
+        <div class="prompt">
+          <div><b>视频旁白分析指令</b><button class="copy" data-for="asr-cue">复制指令</button></div>
+          <p id="asr-cue">$ty-tts<br>用 TY Voice 提取这个视频的旁白，整理成文稿，标出识别不确定的地方。<br>分析它的开场钩子、目标人群、痛点、悬念、信息推进和结尾引导。<br>引用具体旁白支撑判断，最后整理出我可以借鉴的文案结构。<br>将观察和推测分开，没有播放数据时，把走红原因写成推测。</p>
+        </div>
+      </div>
+    </section>
     <section class="wrap section" id="download">
-      <div class="eyebrow">03 &nbsp;/&nbsp; WINDOWS x64</div>
+      <div class="eyebrow">05 &nbsp;/&nbsp; WINDOWS x64</div>
       <h2>下载 TY Voice 1.0</h2>
       <p>两个网盘任选一个。整合包 7.46 GB，解压约 10.55 GB。下载和解压在同一盘时，建议预留 25 GB。</p>
       <p>需要支持 BF16 的 NVIDIA 显卡和兼容 CUDA 12.8 的驱动。已在 RTX 4090 上验证。</p>
@@ -108,7 +141,7 @@
       <div class="file">TY-Voice-1.1-Thai-Extension.zip · SiangTTS LoRA © dubbing-ai · CC BY-SA 4.0</div>
     </section>
     <section class="wrap section" id="mac-download">
-      <div class="eyebrow">04 &nbsp;/&nbsp; MACOS APPLE SILICON</div>
+      <div class="eyebrow">06 &nbsp;/&nbsp; MACOS APPLE SILICON</div>
       <h2>下载 TY Voice Mac 0.1.0</h2>
       <p>Mac 版作为新增平台提供，使用 Apple Silicon 本地合成和转写。默认声音是「短视频男青年」，Windows 和 Mac 共用 <code>$ty-tts</code> Skill。</p>
       <p>Mac 离线包只提供夸克网盘下载，提取码 <code>aDJm</code>。适用于 Apple Silicon，构建目标为 macOS 14.0 及以上。</p>
@@ -122,9 +155,19 @@
         <li>双击 <code>02_试听音色.command</code> 试听默认声音。</li>
         <li>需要 Codex 时双击 <code>00_安装Codex技能.command</code>，打开新对话后使用 <code>$ty-tts</code>。</li>
       </ol>
+      <div class="asr-download">
+        <div class="eyebrow">SEPARATE ASR PACKAGE</div>
+        <h3>单独下载 Mac ASR</h3>
+        <p>ASR 模型和运行时独立发布，不混入 TTS 包，也不进入 GitHub 源码。仅支持 Apple Silicon Mac。</p>
+        <div class="mirrors">
+          <div><a class="button" href="https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH">夸克网盘 ↗</a>
+            <span>提取码 <code id="asr-quark">mYQH</code></span><button data-for="asr-quark" class="copy" aria-label="复制 ASR 夸克网盘提取码">复制</button></div>
+        </div>
+        <div class="file">ASR-0.1.0-macOS-AppleSilicon-Offline.zip · <a href="https://github.com/supart/ty-voice/blob/main/macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256">SHA-256 校验值 ↗</a></div>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><span>方汤圆　/　TY Voice</span><span lang="en">Local narration for your videos.</span>
+  <footer class="wrap"><span>方汤圆　/　TY Voice</span><span lang="en">Local narration and transcript analysis.</span>
     <a href="https://github.com/supart/ty-voice/blob/main/LICENSE">MIT</a><a href="https://github.com/supart/ty-voice/issues">反馈 ↗</a>
   </footer>
 </body>

@@ -30,3 +30,5 @@ __pycache__/
 *.log
 *.safetensors
 *.pth
+.fhl-cover-work/
+.DS_Store

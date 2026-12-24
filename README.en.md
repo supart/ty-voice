@@ -1,12 +1,41 @@
-# TY Voice · Give GPT a voice
+# TY Voice · Let GPT speak and listen
 
-[简体中文](README.md) · **English** · [Listen to the presets](https://supart.github.io/ty-voice/#listen) · [MIT](LICENSE)
+[简体中文](README.md) · **English** · [Listen to the presets](https://supart.github.io/ty-voice/#listen) · [Cover source](docs/assets/ty-voice-cover-source.md) · [MIT](LICENSE)
 
-When I made the trailer for my game, I wanted the narrator to say “Listen closely” and leave the next five seconds to the in-game heartbeat. That gap is the point of TY Voice. You can direct each line, reserve time for the original sound, and redo a take without recording the whole track again.
+TY Voice gives Codex two local abilities: it can direct and synthesize narration, and it can turn a video soundtrack into a transcript that is ready for analysis. You can direct each line, reserve time for the original sound, redo a take, or ask why a piece of narration works.
 
 ![TY Voice concept illustration showing separate takes and a shared timeline](docs/assets/studio.webp)
 
 Codex can turn your storyboard into a narration script. The Windows command line tool uses VoxCPM2 locally to generate a 48 kHz, 24-bit mono WAV, individual takes, SRT subtitles and a timing report. Speech synthesis works offline. Directing a script in Codex requires an active Codex session.
+
+
+## Give GPT an ear: transcribe and analyze a video
+
+Attach a video in a chat that can read video files, or provide a local path on a Mac with the separate ASR package. Try:
+
+```text
+$ty-tts
+Extract the narration from this video with TY Voice and format it as a transcript.
+Mark uncertain words, analyze the hook, audience, pain point, tension, information flow and closing CTA.
+Quote the narration as evidence, separate observations from hypotheses, and give me a reusable copy structure.
+If there are no performance metrics, label reasons for virality as hypotheses.
+```
+
+The current offline ASR package targets macOS Apple Silicon and is released separately from the GitHub source. A Windows ASR package will be released independently.
+
+### Download the separate Mac ASR package
+
+The ASR model and runtime are distributed separately from the TTS bundle and source tree. This package supports Apple Silicon Mac only. Extract it, set `TY_ASR_ROOT`, and run the wrapper:
+
+| macOS Apple Silicon | Access code | File |
+| --- | --- | --- |
+| [Quark Drive](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | `mYQH` | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+
+```bash
+export TY_ASR_ROOT="/path/to/ASR-0.1.0-macOS-AppleSilicon-Offline"
+./macos/skill/ty-tts/scripts/ty-asr doctor
+./macos/skill/ty-tts/scripts/ty-asr transcribe --input video.mp4 --format json --output transcript.json
+```
 
 
 ## Optional Windows 1.1 Thai extension

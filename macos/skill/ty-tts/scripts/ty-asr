@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+if [ -f "$SKILL_ROOT/location.txt" ]; then
+  PACKAGE_ROOT="$(tr -d '\r\n' < "$SKILL_ROOT/location.txt")"
+  DEFAULT_ASR_ROOT="$PACKAGE_ROOT/ASR"
+else
+  DEFAULT_ASR_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)/ASR"
+fi
+if [ -n "${TY_ASR_ROOT:-}" ]; then
+  ASR_ROOT="$TY_ASR_ROOT"
+elif [ -n "${TY_VOICE_MAC_ROOT:-}" ]; then
+  ASR_ROOT="$TY_VOICE_MAC_ROOT/ASR"
+else
+  ASR_ROOT="$DEFAULT_ASR_ROOT"
+fi
+ENTRY="$ASR_ROOT/asr-mac"
+
+if [ ! -x "$ENTRY" ]; then
+  echo "ERROR: 找不到 ASR 离线包入口: $ENTRY" >&2
+  echo "请设置 TY_ASR_ROOT，或先解压 ASR-*-macOS-AppleSilicon-Offline.zip。" >&2
+  exit 1
+fi
+
+exec "$ENTRY" "$@"

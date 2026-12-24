@@ -126,6 +126,43 @@ h1 span {
   padding-bottom: 78px;
   border-bottom: 1px solid var(--line);
 }
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.capability {
+  position: relative;
+  min-height: 235px;
+  padding: 25px 28px 28px;
+  background: linear-gradient(135deg,#171729,#11111f);
+  border: 1px solid var(--line);
+}
+.capability-number {
+  color: var(--cyan);
+  font: 700 12px ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing: .14em;
+}
+.capability h3 {
+  font-size: 27px;
+  margin: 24px 0 10px;
+}
+.capability p {
+  margin-top: 0;
+}
+.asr-section {
+  align-items: start;
+}
+.asr-download {
+  margin-top: 38px;
+  padding: 26px 28px 28px;
+  border: 1px solid #3a3651;
+  background: linear-gradient(135deg,#171729,#11111f);
+}
+.asr-download h3 {
+  font-size: 27px;
+  margin: 14px 0 8px;
+}
 h2 {
   font-size: clamp(28px,4vw,46px);
   line-height: 1.15;
@@ -383,6 +420,9 @@ footer a {
   .split {
     grid-template-columns: 1fr;
     gap: 42px;
+  }
+  .capability-grid {
+    grid-template-columns: 1fr;
   }
   .section {
     padding-top: 70px;

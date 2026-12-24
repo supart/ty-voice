@@ -1,10 +1,10 @@
-![TY Voice · 给 GPT 一个人的嘴巴，再也不做哑巴视频](docs/assets/ty-voice.jpg)
+![TY Voice · 让 GPT 开口，也让它听懂](docs/assets/ty-voice-cover.png)
 
-# TY Voice · 给 GPT 一个人的嘴巴
+# TY Voice · 让 GPT 开口，也让它听懂
 
-**简体中文** · [English](README.en.md) · [在线试听](https://supart.github.io/ty-voice/#listen) · [下载整合包](#下载整合包) · [从源码运行](DEVELOPMENT.md) · [MIT](LICENSE)
+**简体中文** · [English](README.en.md) · [在线试听](https://supart.github.io/ty-voice/#listen) · [下载整合包](#下载整合包) · [从源码运行](DEVELOPMENT.md) · [封面源记录](docs/assets/ty-voice-cover-source.md) · [MIT](LICENSE)
 
-**再也不做哑巴视频。** 把分镜交给 Codex，让它写出每句的读法、语气和停顿。TY Voice 在你的 Windows 电脑上合成旁白，交付整轨 WAV、分句音频和 SRT 字幕。改一句台词，就重配那一句。
+**让 GPT 开口，也让它听懂。** 把分镜交给 Codex，它会安排每句的读法、语气和停顿；把视频交给 Codex，它会提取旁白、整理文稿并拆解内容结构。TY Voice 在本地生成旁白、分句音频和字幕，也能把视频声音变成可核对、可分析的文字。
 
 ## Windows 1.1 · 可选泰语离线扩展
 
@@ -27,6 +27,35 @@ Mac 离线包只提供夸克网盘下载：
 | [夸克网盘下载](https://pan.quark.cn/s/17c608a41a9e) | `aDJm` | `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256) |
 
 解压后双击 `01_环境诊断.command` 检查环境，双击 `02_试听音色.command` 试听默认声音。需要 Codex 时双击 `00_安装Codex技能.command`，然后在新对话中使用 `$ty-tts`。Mac 版支持 Apple Silicon，构建目标为 macOS 14.0 及以上；详细命令、SHA-256 和第三方许可见 [Mac 版说明](macos/README.md)。
+
+
+## 给 GPT 一双耳朵：视频旁白转写与内容分析
+
+上传视频后，可以直接对 Codex 说：
+
+```text
+$ty-tts
+用 TY Voice 提取这个视频的旁白，整理成文稿，标出识别不确定的地方。
+分析它的开场钩子、目标人群、痛点、悬念、信息推进和结尾引导。
+引用具体旁白支撑判断，最后整理出我可以借鉴的文案结构。
+将观察和推测分开，没有播放数据时，把走红原因写成推测。
+```
+
+Codex 会先取得视频旁白，再输出转写稿、待核对片段、证据引用、内容结构和可复用的改写方向。播放量、完播率和互动数据没有提供时，传播原因只作为推测。当前本地 ASR 离线包只支持 macOS Apple Silicon，模型包独立发布，不进入 GitHub 源码仓库；Windows ASR 以后单独提供。
+
+### 单独下载 Mac ASR 离线包
+
+ASR 不混入 TTS 包，模型和运行时单独发布。仅支持 Apple Silicon Mac。下载后完整解压，再把 `TY_ASR_ROOT` 指向解压目录。
+
+| macOS Apple Silicon | 提取码 | 文件 |
+| --- | --- | --- |
+| [夸克网盘下载](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | `mYQH` | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+
+```bash
+export TY_ASR_ROOT="/解压后的/ASR-0.1.0-macOS-AppleSilicon-Offline"
+./macos/skill/ty-tts/scripts/ty-asr doctor
+./macos/skill/ty-tts/scripts/ty-asr transcribe --input 视频.mp4 --format json --output 旁白转写.json
+```
 
 
 我是方汤圆。做《掌心》的宣传片时，我想让观众听清游戏里逐渐加快的心跳。旁白说完「仔细听」，就该安静五秒。于是我给配音工具加了一条时间轴，让它既知道什么时候开口，也知道什么时候停。

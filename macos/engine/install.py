@@ -7,7 +7,7 @@ from . import ROOT
 from .models import ASR, TTS, local_path
 from .voices import default_voice
 
-MANAGED = ('SKILL.md', 'agents/openai.yaml', 'scripts/ty-tts')
+MANAGED = ('SKILL.md', 'agents/openai.yaml', 'scripts/ty-tts', 'scripts/ty-asr')
 
 
 def register(remove: bool = False) -> dict:

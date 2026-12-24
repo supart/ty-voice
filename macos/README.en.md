@@ -10,6 +10,16 @@ Extract the entire `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip` into a writab
 
 The Mac offline bundle is distributed only through [Quark Drive](https://pan.quark.cn/s/17c608a41a9e). Access code: `aDJm`. The file is `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip`. The repository includes its [SHA-256 digest](TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256); place that file beside the downloaded ZIP to verify it.
 
+The separate ASR package is available from [Quark Drive](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH), access code `mYQH`. The file is `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`; use the [ASR SHA-256 digest](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256). It supports Apple Silicon Mac only and contains its own runtime and model.
+
+After extracting the ASR-only package, point the Skill wrapper at it:
+
+```bash
+export TY_ASR_ROOT="/path/to/ASR-0.1.0-macOS-AppleSilicon-Offline"
+./skill/ty-tts/scripts/ty-asr doctor
+./skill/ty-tts/scripts/ty-asr transcribe --input video.mp4 --format json --output transcript.json
+```
+
 1. Double-click `01_环境诊断.command` to check Metal, model hashes and the default voice.
 2. Run `02_试听音色.command` for a WAV preview or `04_示例配音.command` for a timed example in `示例配音/`.
 3. Optionally run `00_安装Codex技能.command`, open a new Codex conversation and ask `$ty-tts Narrate my storyboard in Mandarin with my default voice and deliver the WAV and subtitles.`

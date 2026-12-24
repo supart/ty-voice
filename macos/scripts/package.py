@@ -30,7 +30,7 @@ engine/__init__.py engine/audio.py engine/main.py engine/models.py engine/models
 engine/synth.py engine/timeline.py engine/transcribe.py engine/voices.py engine/install.py
 examples/两句入门.json examples/试听台词.txt scripts/command.sh'''.split()
 SOURCE = '''pyproject.toml uv.lock tests/test_logic.py scripts/setup.sh scripts/fetch_models.py scripts/package.py'''.split()
-SKILL = ['SKILL.md', 'agents/openai.yaml', 'scripts/ty-tts']
+SKILL = ['SKILL.md', 'agents/openai.yaml', 'scripts/ty-tts', 'scripts/ty-asr']
 
 
 def digest(path: Path) -> str:
