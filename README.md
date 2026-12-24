@@ -47,9 +47,10 @@ Codex 会先取得视频旁白，再输出转写稿、待核对片段、证据�
 
 ASR 不混入 TTS 包，模型和运行时单独发布。仅支持 Apple Silicon Mac。下载后完整解压，再把 `TY_ASR_ROOT` 指向解压目录。
 
-| macOS Apple Silicon | 提取码 | 文件 |
+| macOS Apple Silicon | 下载 | 文件 |
 | --- | --- | --- |
-| [夸克网盘下载](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | `mYQH` | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+| [GitHub Release v1.2](https://github.com/supart/ty-voice/releases/tag/v1.2) | ZIP + SHA-256 | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` |
+| [夸克网盘镜像](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | 提取码 `mYQH` | 同一 ZIP · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
 
 ```bash
 export TY_ASR_ROOT="/解压后的/ASR-0.1.0-macOS-AppleSilicon-Offline"

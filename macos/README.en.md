@@ -10,7 +10,7 @@ Extract the entire `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip` into a writab
 
 The Mac offline bundle is distributed only through [Quark Drive](https://pan.quark.cn/s/17c608a41a9e). Access code: `aDJm`. The file is `TY-Voice-0.1.0-macOS-AppleSilicon-Offline.zip`. The repository includes its [SHA-256 digest](TY-Voice-0.1.0-macOS-AppleSilicon-Offline.sha256); place that file beside the downloaded ZIP to verify it.
 
-The separate ASR package is available from [Quark Drive](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH), access code `mYQH`. The file is `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`; use the [ASR SHA-256 digest](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256). It supports Apple Silicon Mac only and contains its own runtime and model.
+The separate ASR package is available from [GitHub Release v1.2](https://github.com/supart/ty-voice/releases/tag/v1.2), with a [Quark Drive mirror](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) using access code `mYQH`. The file is `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`; use the [ASR SHA-256 digest](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256). It supports Apple Silicon Mac only and contains its own runtime and model.
 
 After extracting the ASR-only package, point the Skill wrapper at it:
 

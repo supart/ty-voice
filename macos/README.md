@@ -30,7 +30,7 @@ Mac 版的 ASR 是独立能力，支持音频以及 MP4、MOV 等视频的第一
 ./ASR/asr-mac transcribe --input 视频.mp4 --format json --output 旁白转写.json
 ```
 
-ASR 离线包单独下载：[夸克网盘](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH)，提取码 `mYQH`。文件名为 `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`，对应 [SHA-256](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256)。完整解压后，设置 `TY_ASR_ROOT` 指向解压目录即可运行。离线包只支持 macOS Apple Silicon，模型和运行时不放进 GitHub 源码仓库，Windows 版本单独发布。
+ASR 离线包单独下载：[GitHub Release v1.2](https://github.com/supart/ty-voice/releases/tag/v1.2)，也可以使用[夸克网盘镜像](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH)，提取码 `mYQH`。文件名为 `ASR-0.1.0-macOS-AppleSilicon-Offline.zip`，对应 [SHA-256](ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256)。完整解压后，设置 `TY_ASR_ROOT` 指向解压目录即可运行。离线包只支持 macOS Apple Silicon，模型和运行时不放进 GitHub 源码仓库，Windows 版本单独发布。
 
 在 Codex 中可以直接说：
 

@@ -27,9 +27,10 @@ The current offline ASR package targets macOS Apple Silicon and is released sepa
 
 The ASR model and runtime are distributed separately from the TTS bundle and source tree. This package supports Apple Silicon Mac only. Extract it, set `TY_ASR_ROOT`, and run the wrapper:
 
-| macOS Apple Silicon | Access code | File |
+| macOS Apple Silicon | Download | File |
 | --- | --- | --- |
-| [Quark Drive](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | `mYQH` | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
+| [GitHub Release v1.2](https://github.com/supart/ty-voice/releases/tag/v1.2) | ZIP + SHA-256 | `ASR-0.1.0-macOS-AppleSilicon-Offline.zip` |
+| [Quark Drive mirror](https://pan.quark.cn/s/6194eb9a70ea?pwd=mYQH) | Access code `mYQH` | Same ZIP · [SHA-256](macos/ASR/ASR-0.1.0-macOS-AppleSilicon-Offline.sha256) |
 
 ```bash
 export TY_ASR_ROOT="/path/to/ASR-0.1.0-macOS-AppleSilicon-Offline"
