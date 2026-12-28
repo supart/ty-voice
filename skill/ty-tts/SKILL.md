@@ -43,12 +43,30 @@ metadata:
 当用户要求“提取旁白”“分析视频内容”“找出爆款原因”“总结文案结构”或类似任务时，先把视频中的语音变成可核对的文字，再进行内容分析。
 
 - 如果当前聊天能读取视频附件，先读取附件；如果运行环境没有提供附件路径，要求用户给出视频的本地路径。
-- macOS Apple Silicon 有独立的 `asr-mac` 离线入口。使用 Skill 随附的 `scripts/ty-asr`，或设置 `TY_ASR_ROOT` 后直接调用：
+- macOS Apple Silicon 使用 `scripts/ty-asr`，Windows 使用 `scripts/ty-asr.cmd`。两个入口的 `doctor`、`transcribe` 子命令和转写参数保持一致；只切换平台启动器。先设置 `TY_ASR_ROOT` 指向 ASR 包目录，再调用：
+
+Windows PowerShell：
+
+```powershell
+$env:TY_ASR_ROOT = "<Windows ASR补丁目录>"
+& "<Skill目录>\scripts\ty-asr.cmd" doctor
+& "<Skill目录>\scripts\ty-asr.cmd" transcribe --input 视频.mp4 --format json --output 旁白转写.json
+```
+
+macOS：
 
 ```bash
 TY_ASR="${CODEX_HOME:-$HOME/.codex}/skills/ty-tts/scripts/ty-asr"
 "$TY_ASR" doctor
 "$TY_ASR" transcribe --input 视频.mp4 --format json --output 旁白转写.json
+```
+
+- Windows 补丁也可以直接从 TY Voice 根目录调用 `asr-win.cmd`；macOS 离线包直接调用 `asr-mac`。通用参数如下：
+
+```text
+doctor
+transcribe --input <音频或视频> [--format json|text] [--output <文件>]
+  [--language auto|English|Chinese] [--hotword <词>] [--correction 错词=正词]
 ```
 
 - 转写结果保留识别语言、完整文字和视频时长；品牌名、数字、型号和听不清的片段标为“待核对”，不要默默补全。
@@ -67,7 +85,7 @@ $ty-tts
 将观察和推测分开，没有播放数据时，把走红原因写成推测。
 ```
 
-当前本地 `asr-mac` 包只支持 macOS Apple Silicon。Windows 不要尝试调用这个 Mac 入口；Windows 的本地 ASR 包单独发布。聊天附件的视频理解和本地 ASR 是两条入口，能用哪条取决于当前运行环境。
+macOS 的 `asr-mac` 只支持 Apple Silicon；Windows 的 `asr-win.cmd` 需要 TY Voice Windows 包中的 `runtime\python.exe`，以及 Windows ASR 补丁中的 `asr_runtime` 和模型。不要跨平台调用另一侧入口。聊天附件的视频理解和本地 ASR 是两条入口，能用哪条取决于当前运行环境。
 
 ## 把画面变成一份导演稿
 

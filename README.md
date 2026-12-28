@@ -41,7 +41,7 @@ $ty-tts
 将观察和推测分开，没有播放数据时，把走红原因写成推测。
 ```
 
-Codex 会先取得视频旁白，再输出转写稿、待核对片段、证据引用、内容结构和可复用的改写方向。播放量、完播率和互动数据没有提供时，传播原因只作为推测。当前本地 ASR 离线包只支持 macOS Apple Silicon，模型包独立发布，不进入 GitHub 源码仓库；Windows ASR 以后单独提供。
+Codex 会先取得视频旁白，再输出转写稿、待核对片段、证据引用、内容结构和可复用的改写方向。播放量、完播率和互动数据没有提供时，传播原因只作为推测。macOS 和 Windows 的本地 ASR 都以独立包发布，不把模型、运行时或大文件放进 GitHub 源码仓库。
 
 ### 单独下载 Mac ASR 离线包
 
@@ -58,6 +58,31 @@ export TY_ASR_ROOT="/解压后的/ASR-0.1.0-macOS-AppleSilicon-Offline"
 ./macos/skill/ty-tts/scripts/ty-asr transcribe --input 视频.mp4 --format json --output 旁白转写.json
 ```
 
+### 单独下载 Windows ASR 补充包
+
+Windows ASR 以补充包形式提供，复用 TY Voice Windows TTS 的 Python、PyTorch、CUDA、FFmpeg 和基础科学计算依赖，只增加 ASR 专用依赖与 Qwen3-ASR 模型。请先下载并完整解压 Windows TTS 整合包，再把补充包解压到 `TY-Voice` 根目录；如果补丁单独放在旁边，运行其中的 `安装ASR补丁.cmd` 完成注册。
+
+| Windows x64 | 下载 | 文件 |
+| --- | --- | --- |
+| [GitHub Release v1.3](https://github.com/supart/ty-voice/releases/tag/v1.3) | ZIP + SHA-256 | `TY-Voice-ASR-Windows-Patch-0.1.0.zip` |
+| [夸克网盘镜像](https://pan.quark.cn/s/467056a30186?pwd=8zCd) | 提取码 `8zCd` | 同一 ZIP |
+
+解压后可以直接运行：
+
+```powershell
+.\asr-win.cmd doctor
+.\asr-win.cmd transcribe --input 视频.mp4 --format text
+```
+
+需要通过 Skill 调用时，在 PowerShell 中设置补丁目录：
+
+```powershell
+$env:TY_ASR_ROOT = "<Windows ASR补丁目录>"
+& "<Skill目录>\scripts\ty-asr.cmd" doctor
+& "<Skill目录>\scripts\ty-asr.cmd" transcribe --input 视频.mp4 --format json --output 旁白转写.json
+```
+
+v1.3 同时提供 Windows/macOS 通用 `ty-tts` Skill 包，Skill 只包含说明和启动脚本，不包含模型与运行时。
 
 我是方汤圆。做《掌心》的宣传片时，我想让观众听清游戏里逐渐加快的心跳。旁白说完「仔细听」，就该安静五秒。于是我给配音工具加了一条时间轴，让它既知道什么时候开口，也知道什么时候停。
 

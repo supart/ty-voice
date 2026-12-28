@@ -21,11 +21,11 @@ Quote the narration as evidence, separate observations from hypotheses, and give
 If there are no performance metrics, label reasons for virality as hypotheses.
 ```
 
-The current offline ASR package targets macOS Apple Silicon and is released separately from the GitHub source. A Windows ASR package will be released independently.
+The macOS and Windows offline ASR packages are released separately from the GitHub source. Models, runtimes and other large files stay out of the source tree.
 
 ### Download the separate Mac ASR package
 
-The ASR model and runtime are distributed separately from the TTS bundle and source tree. This package supports Apple Silicon Mac only. Extract it, set `TY_ASR_ROOT`, and run the wrapper:
+The ASR model and runtime are distributed separately from the TTS bundle. This package supports Apple Silicon Mac only. Extract it, set `TY_ASR_ROOT`, and run the wrapper:
 
 | macOS Apple Silicon | Download | File |
 | --- | --- | --- |
@@ -38,6 +38,31 @@ export TY_ASR_ROOT="/path/to/ASR-0.1.0-macOS-AppleSilicon-Offline"
 ./macos/skill/ty-tts/scripts/ty-asr transcribe --input video.mp4 --format json --output transcript.json
 ```
 
+### Download the Windows ASR patch
+
+The Windows ASR patch reuses the Windows TTS bundle's Python, PyTorch, CUDA, FFmpeg and core scientific packages. It adds only the ASR packages and the Qwen3-ASR model. Extract the Windows TTS bundle first, then extract this patch into the `TY-Voice` root. If you keep the patch beside the TTS folder, run `安装ASR补丁.cmd` inside the patch once.
+
+| Windows x64 | Download | File |
+| --- | --- | --- |
+| [GitHub Release v1.3](https://github.com/supart/ty-voice/releases/tag/v1.3) | ZIP + SHA-256 | `TY-Voice-ASR-Windows-Patch-0.1.0.zip` |
+| [Quark Drive mirror](https://pan.quark.cn/s/467056a30186?pwd=8zCd) | Access code `8zCd` | Same ZIP |
+
+After extraction:
+
+```powershell
+.\asr-win.cmd doctor
+.\asr-win.cmd transcribe --input video.mp4 --format text
+```
+
+For the Skill wrapper, set the patch location in PowerShell:
+
+```powershell
+$env:TY_ASR_ROOT = "<Windows ASR patch directory>"
+& "<Skill directory>\scripts\ty-asr.cmd" doctor
+& "<Skill directory>\scripts\ty-asr.cmd" transcribe --input video.mp4 --format json --output transcript.json
+```
+
+Release v1.3 also includes the shared Windows/macOS `ty-tts` Skill package. The Skill package contains instructions and launchers only; it does not contain models or runtimes.
 
 ## Optional Windows 1.1 Thai extension
 

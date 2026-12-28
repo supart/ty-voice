@@ -10,7 +10,7 @@ root=Path(__file__).resolve().parents[1]
 source=root/'skill'/'ty-tts'
 dest=Path.home()/'.agents'/'skills'/'ty-tts'
 marker=dest/'location.txt'
-managed=['SKILL.md','agents/openai.yaml','scripts/ty-tts.cmd']
+managed=['SKILL.md','agents/openai.yaml','scripts/ty-tts.cmd','scripts/ty-asr.cmd']
 
 
 def install_personal_voice():
